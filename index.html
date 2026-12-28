@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Théodore Ly — Music &amp; Sound Design</title>
+  <style>
+    :root {
+      --bg: #0c0d0e;
+      --surface: rgba(20, 22, 24, 0.78);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e8eaed;
+      --muted: #a1a7ad;
+      --accent: #3ddc84;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
+      padding: 2.5rem 1.25rem 4rem;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Parallax Background Layer */
+    .parallax-bg {
+      position: fixed;
+      top: -15%;
+      left: 0;
+      width: 100%;
+      height: 130%;
+      background-image:
+        linear-gradient(
+          to bottom,
+          rgba(12, 13, 14, 0.72) 0%,
+          rgba(12, 13, 14, 0.84) 55%,
+          rgba(12, 13, 14, 0.94) 100%
+        ),
+        url('daw-bg.jpg'); /* <-- Make sure this matches your saved image filename */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: blur(1.5px);
+      z-index: -1;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      margin-bottom: 2.25rem;
+    }
+
+    .role {
+      color: var(--accent);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+
+    .bio {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 660px;
+    }
+
+    .video-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 */
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .timestamps {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .timestamps span {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+      font-weight: 600;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .card .video-wrapper {
+      border-radius: 6px;
+      box-shadow: none;
+    }
+
+    .meta-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .pill {
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+      margin-right: 1rem;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    .disclaimer {
+      font-size: 0.78rem;
+      color: #8b949e;
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Parallax Background -->
+  <div class="parallax-bg" id="parallaxBg" aria-hidden="true"></div>
+
+  <div class="container">
+    <header>
+      <div class="role">Music &amp; Sound Design Portfolio</div>
+      <h1>Théodore Ly</h1>
+      <p class="bio">
+        First-year Music &amp; Sound Design student at ISART Digital (Paris).
+        Focused on video game audio, animation SFX redesigns, and original scoring.
+        Workflow built around REAPER and Ableton Live.
+      </p>
+    </header>
+
+    <section class="video-section">
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/WEaljURn-IU"
+          title="Théodore Ly — Sound Design &amp; Composition Reel"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="timestamps">
+        <span>Reel Index:</span> 0:00 Animation SFX (Chainsaw Man) · 0:15 Videogame SFX (Genshin Impact) · 0:30 Composition (Rain World)
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="card-tag">Animation SFX · Unofficial</div>
+          <h3>Chainsaw Man — Jet Scene</h3>
+          <p>Full audio replacement featuring custom chainsaw revs, metallic scrapes, debris layers, and impact design in REAPER.</p>
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/2BFjDtbYlMI"
+              title="Chainsaw Man — Jet Scene Audio Replacement"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Game SFX · Unofficial</div>
+          <h3>Genshin Impact — Combat Studies</h3>
+          <p>Burst and attack sound redesigns for Arlecchino, Ayaka, and Chasca focusing on transient punch and clarity.</p>
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/Pok6An4KADs"
+              title="Genshin Impact — Combat Studies"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Original Score · Unofficial</div>
+          <h3>Rain World — Reimagined OST</h3>
+          <p>Hybrid atmospheric cue scored in Ableton Live to capture the decaying industrial mood and pacing of the environment.</p>
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/kO_jGMXz_-w"
+              title="Rain World — Reimagined OST"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tools &amp; Languages</h2>
+      <div class="meta-list">
+        <span class="pill">REAPER (Sound Design)</span>
+        <span class="pill">Ableton Live (Composition &amp; Mixing)</span>
+        <span class="pill">Wwise &amp; FMOD (Ramping up 2027)</span>
+        <span class="pill">English &amp; French (Fluent)</span>
+        <span class="pill">Japanese (JLPT Track)</span>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <a href="mailto:ly.theodore@gmail.com">ly.theodore@gmail.com</a>
+        <a href="https://youtube.com/@Bug_In_The_System" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.linkedin.com/in/theodore-ly/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div>Available for 4-week internship · August 2027</div>
+    </footer>
+
+    <p class="disclaimer">
+      All anime and video game clips shown are unofficial fan-made audio redesigns and rescoring studies created for portfolio purposes only, with no affiliation to the respective rights holders.
+    </p>
+  </div>
+
+  <script>
+    const parallaxBg = document.getElementById('parallaxBg');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion && parallaxBg) {
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            const scrollY = window.scrollY;
+            // Adjust 0.18 to make the parallax faster (e.g. 0.3) or subtler (e.g. 0.1)
+            parallaxBg.style.transform = `translate3d(0, ${scrollY * 0.18}px, 0)`;
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>
